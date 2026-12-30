@@ -1,0 +1,114 @@
+import Background
+import Matching
+import Covariance
+import Modes
+import Waves
+import Obstruction
+import Exterior
+import Scattering
+
+
+#print axioms PC1786.Background.friedmann_inverse
+#print axioms PC1786.Background.hubble_jet
+#print axioms PC1786.Background.raychaudhuri
+#print axioms PC1786.Background.conservation
+#print axioms PC1786.Background.klein_gordon
+#print axioms PC1786.Background.potential_jet
+#print axioms PC1786.Background.hybrid_tensor_jet
+#print axioms PC1786.Background.dressed_tensor_jet
+#print axioms PC1786.Background.field_second
+#print axioms PC1786.Background.scalar_jet
+#print axioms PC1786.Background.matching_hessian
+#print axioms PC1786.Matching.exact_correction
+#print axioms PC1786.Covariance.det_mat
+#print axioms PC1786.Covariance.mat_push
+#print axioms PC1786.Covariance.det_push
+#print axioms PC1786.Covariance.push_square
+#print axioms PC1786.Covariance.positive_push
+#print axioms PC1786.Covariance.pure_push
+#print axioms PC1786.Covariance.relative_similarity
+#print axioms PC1786.Covariance.halfTrace_push
+#print axioms PC1786.Covariance.separation_push
+#print axioms PC1786.Covariance.halfTrace_entries
+#print axioms PC1786.Covariance.halfTrace_squares
+#print axioms PC1786.Covariance.one_le_halfTrace
+#print axioms PC1786.Covariance.halfTrace_eq_one_iff
+#print axioms PC1786.Covariance.separation_nonneg
+#print axioms PC1786.Covariance.separation_eq_zero_iff
+#print axioms PC1786.Covariance.normalized_pure
+#print axioms PC1786.Covariance.normalized_fixed
+#print axioms PC1786.Covariance.pure_frame
+#print axioms PC1786.Covariance.frame_rotation
+#print axioms PC1786.Covariance.common_frame
+#print axioms PC1786.Covariance.beta_column
+#print axioms PC1786.Covariance.push_comp
+#print axioms PC1786.Covariance.relative_fixed
+#print axioms PC1786.Covariance.matched_first_variation
+#print axioms PC1786.Covariance.act_wedge
+#print axioms PC1786.Covariance.column_mul
+#print axioms PC1786.Covariance.column_wr
+#print axioms PC1786.Covariance.column_covariance
+#print axioms PC1786.Covariance.column_wedge
+#print axioms PC1786.Covariance.beta_endpoint
+#print axioms PC1786.Covariance.matched_endpoint
+#print axioms PC1786.Covariance.reflection_iff
+#print axioms PC1786.Covariance.squeeze_pure
+#print axioms PC1786.Covariance.squeeze_reflection
+#print axioms PC1786.Covariance.squeeze_separation
+#print axioms PC1786.Covariance.reflection_average
+#print axioms PC1786.Covariance.reflection_gain
+#print axioms PC1786.Covariance.mixed_energy_square
+#print axioms PC1786.Covariance.mixed_energy_ground
+#print axioms PC1786.Modes.Solves.conjugate
+#print axioms PC1786.Modes.Solves.wr_derivative
+#print axioms PC1786.Modes.Solves.wr_constant
+#print axioms PC1786.Modes.position_ne_zero
+#print axioms PC1786.Modes.Solves.mix_solution
+#print axioms PC1786.Modes.wr_mix
+#print axioms PC1786.Modes.phase_unit
+#print axioms PC1786.Modes.wr_squeeze
+#print axioms PC1786.Modes.squeeze_at_readout
+#print axioms PC1786.Modes.Solves.normalized_squeeze
+#print axioms PC1786.Modes.squeeze_power
+#print axioms PC1786.Modes.power_alternatives
+#print axioms PC1786.Modes.power_gap
+#print axioms PC1786.Modes.energy_square
+#print axioms PC1786.Modes.energy_ground
+#print axioms PC1786.Modes.tangent_derivative
+#print axioms PC1786.Modes.tangent_integral
+#print axioms PC1786.Modes.tangent_obstruction
+#print axioms PC1786.Waves.frequency
+#print axioms PC1786.Waves.unit_exp
+#print axioms PC1786.Waves.free_bounds
+#print axioms PC1786.Waves.traveling_derivative
+#print axioms PC1786.Waves.traveling_bound
+#print axioms PC1786.Waves.combine_bounds
+#print axioms PC1786.Waves.cauchy_bounds
+#print axioms PC1786.Waves.square_jet
+#print axioms PC1786.Waves.rescale
+#print axioms PC1786.Waves.leading_identity
+#print axioms PC1786.Waves.square_error
+#print axioms PC1786.Waves.second_error
+#print axioms PC1786.Waves.lower_bounds
+#print axioms PC1786.Waves.fourth_correction
+#print axioms PC1786.Waves.jet_scale
+#print axioms PC1786.Waves.two_wave_expansion
+#print axioms PC1786.Waves.weighted_error
+#print axioms PC1786.Waves.weighted_expansion
+#print axioms PC1786.Waves.interval_l2_zero
+#print axioms PC1786.Waves.fourier_leading
+#print axioms PC1786.Waves.weighted_l2_error
+#print axioms PC1786.Obstruction.factor_response
+#print axioms PC1786.Obstruction.density_mem_span
+#print axioms PC1786.Obstruction.strong_zero_of_weak_zero
+#print axioms PC1786.Obstruction.bounded_factor
+#print axioms PC1786.Obstruction.two_wave_obstruction
+#print axioms PC1786.Obstruction.oscillation_weak_zero
+#print axioms PC1786.Obstruction.oscillation_norm
+#print axioms PC1786.Obstruction.opposite_cross_zero
+#print axioms PC1786.Obstruction.eventual_nonzero_response
+#print axioms PC1786.Exterior.normalized_free_data
+#print axioms PC1786.Exterior.no_exterior_assignment
+#print axioms PC1786.Scattering.four_positive
+#print axioms PC1786.Scattering.hybrid_correction
+#print axioms PC1786.Scattering.occupation_bound

@@ -1,0 +1,515 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\DeclareMathSizes{10.95}{10.95}{8}{6}
+\DeclareMathSizes{10}{10}{8}{6}
+\DeclareMathSizes{9}{10}{8}{6}
+\DeclareMathSizes{12}{10.95}{8}{6}
+\DeclareFontFamily{OML}{lmm}{\skewchar\font127}
+\DeclareFontShape{OML}{lmm}{m}{it}{<->lmmi10}{}
+\DeclareFontShape{TU}{lmtt}{m}{n}{<->"[lmmono10-regular]:"}{}
+\usepackage[hypertexnames=false,hidelinks,pdfauthor={Ali Reza Motavalli},
+pdftitle={Vacuum underdetermination and an exterior-locality obstruction in bouncing loop quantum cosmology},
+pdfsubject={PC-1786. Scalar and tensor perturbations on prescribed effective backgrounds}]{hyperref}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\rc}{\rho_{\mathrm c}}
+\newcommand{\dt}{\mathrm{dt}}
+\newcommand{\htn}{\mathrm{ht}}
+\newcommand{\ds}{\mathrm{ds}}
+\newcommand{\hs}{\mathrm{hs}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\arcosh}{\operatorname{arcosh}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{\mbox{arXiv:#1}}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\title{Vacuum underdetermination and an exterior-locality\\obstruction in bouncing loop quantum cosmology}
+\author{Ali Reza Motavalli\thanks{Independent researcher. Correspondence
+\href{mailto:armotresearch@gmail.com}{\texttt{armotresearch@gmail.com}}.
+ORCID \href{https://orcid.org/0009-0002-7640-125X}{0009-0002-7640-125X}.}\\[13pt]\small\itshape For Zohre}
+\date{30 December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Can the background bounce determine the vacuum of the linear perturbations?
+We give a negative answer for the prescribed-background equations of dressed-metric and hybrid loop quantum cosmology. At the same physical event on one history, two pure states can have a scalar or tensor power ratio of exactly $e^{4r(k)}$ on a chosen band, with all other modes unchanged. Strict perturbative bounds with uniform slack survive sufficiently small changes.
+
+We then ask whether the state on each exterior of a time interval can be determined by the physics on that exterior. We reconstruct changes of the interior that preserve the metric, the scalar trajectory, elapsed proper time and the potential on the exterior field ranges. In each of the four mode equations the first variation of the transfer detects some such change at every sufficiently high frequency, for every positive covariance. The proof retains both travelling waves and needs no ultraviolet expansion of the proposed state. It applies also to homogeneous spectral measures with singular parts. The obstruction allows changes of the potential in the interior. It leaves open selection by a law using the whole history or by coupled quantum dynamics.
+\end{abstract}
+
+\noindent\textbf{Use of AI.} The author selected the problem, critically questioned the arguments and directed the proof strategy. OpenAI ChatGPT (including Astra) developed and checked the mathematics, performed the computations, wrote the Lean formalisation and drafted this manuscript.
+
+\section{What would fix the initial state?}\label{sec:question}
+A minimum of volume singles out a slice. What fixes the fluctuations on that slice?
+Physics Commons problem PC-1786 \cite{pc} asks for a physical reason within loop quantum cosmology (LQC) to choose both the perturbation state and, for an instantaneous prescription, its time. Wilson-Ewing asked whether the dynamics producing the bounce might also smooth perturbations and suggested looking for further physical input \cite[Sec.~IV.A.1, pp.~10--11]{we}. The subsequent review \cite[Sec.~4.1]{hand} describes the choices made in the contracting branch, at the bounce and over extended intervals.
+
+The ambiguity itself is familiar. Our first question concerns its observational content. Keep the quantisation, background and readout event fixed. How much can one alter the power on a prescribed band while obeying the same equations and regularity requirements? Theorem~\ref{th:band} gives an exact answer for a continuous family. A relative covariance invariant explains why evolution through the bounce cannot remove the initial distinction.
+
+Our second question concerns a possible extra principle. Suppose that two histories coincide before a short intervention and again afterwards. Should a rule for selecting a state give identical predictions in the common past, and also in the common future? We call this requirement \emph{two-sided exterior locality}. A rule based on a past boundary condition generally has no reason to obey its future half. Theorem~\ref{th:exterior} shows that even the freedom to choose mixed covariances cannot make both halves hold on the reconstructed class below.
+
+The comparison has a precedent in relative Cauchy evolution. Fewster and Verch \cite[Def.~6.12 and Thm.~6.13]{fv} obtain a natural-state obstruction for dynamically local theories with further representation hypotheses, including a Reeh--Schlieder condition. Their argument uses a category of spacetimes. Here the variations must be realised by homogeneous solutions of specified effective equations. They extend over entire spatial slices, and the scalar potential may change between the matched regions. We prove the obstruction directly for these comparisons. In particular, we need neither a representation cyclicity assumption nor arbitrary changes of the spacetime metric.
+
+\section{Which equations are being tested?}\label{sec:model}
+Use $c=\hbar=1$, $\kappa=8\pi G$, a spatially flat metric
+$-\mathrm dt^2+a^2\mathrm d\mathbf x^2$ and conformal time $\mathrm d\eta=\mathrm dt/a$.
+Dots and primes denote the two derivatives, respectively. Write
+\[
+ b=\log a,\quad h=b',\quad H=\dot a/a,\quad
+ w=\dot\phi^2,\;\; \rho=\tfrac12 w+V,\;\; P=\tfrac12 w-V,\;\;
+ x=\rho/\rc,\quad D=1-2x .
+\]
+The effective histories used for comparisons obey
+\begin{equation}\label{eq:background}
+ H^2=\frac{\kappa}{3}\rho(1-x),\qquad
+ \dot H=-\frac{\kappa}{2}wD,\qquad
+ \ddot\phi+3H\dot\phi+V_\phi=0 .
+\end{equation}
+We use a fixed $\rc>0$ and smooth histories. The first theorem only needs prescribed smooth real mode coefficients.
+
+\subsection{Reduction and its limits}
+In the canonical description on a flat three-torus, the truncation to quadratic order has the schematic constraint combination
+\[
+ N_0(C_0+C_{s,2}+C_{t,2})+
+ \sum_{\vec k\ne0}(\ell_{\vec k}C_{\vec k,1}+m_{\vec k}D_{\vec k,1}),
+ \qquad
+ C_{j,2}=\frac1{2a}\sum\bigl(|p|^2+(k^2+s_j)|q|^2\bigr).
+\]
+The last sum runs over the modes in sector $j$, including both tensor polarisations. The Abelianised linear constraints eliminate the conjugate gauge data. The surviving pairs are the gauge-invariant Mukhanov--Sasaki and tensor pairs. Opposite Fourier coefficients obey the reality condition, and the homogeneous variables already include the quadratic canonical corrections \cite[Sec.~II, Eqs.~(2.1)--(2.4) and Sec.~II.A]{diag}. No condition of annihilation on the surviving pairs is imposed by this gauge reduction.
+
+The homogeneous constraint requires separate care. In the dressed description one propagates perturbations on a specified quantum background in the test-field approximation \cite[Secs.~IV--V]{aan}. In the notation of \cite[Sec.~3.1, Eqs.~(5)--(11)]{hand}, the leading product ansatz, choice of a homogeneous clock branch and projection yield
+\[
+ i\partial_\phi\Psi_{\rm pert}
+       =\langle\widehat H_{\rm pert}\rangle_{\rm hom}\Psi_{\rm pert}.
+\]
+The coefficients are background expectation values. The rescaling $u=\tilde a Q$ uses the dressed geometry and its conformal time. In general that geometry retains information about fluctuations. We use the sharply peaked effective description when specialising to \eqref{eq:background}.
+
+In the hybrid treatment a Born--Oppenheimer product by itself does not yield the same reduction. For scalars, neglecting transitions and then imposing the small-term conditions of \cite[Sec.~5.3, Eqs.~(5.7)--(5.14)]{scalar} gives, in that notation,
+\[
+ \widehat\pi_{\tilde\phi}\psi=
+ \frac{\langle\widehat\Theta_e+
+      (\widehat\Theta_o\widehat{\tilde H}_0)_S\rangle_\Gamma}
+      {2\langle\widehat{\tilde H}_0\rangle_\Gamma}\,\psi .
+\]
+For tensors the projected equation in \cite[Sec.~IV, Eqs.~(25)--(29)]{tensor} is second order in the clock. Its first-order reduction requires further approximations \cite[Sec.~IV.A, Eqs.~(32)--(33)]{tensor}. Self-adjointness of the general proposed generator is left open there. Our arguments start with the resulting real linear equations on a prescribed background. They do not lift arbitrary product states to the unreduced constraint.
+
+Where a clock equation has a unitary propagator, evaluation at any regular clock value is a bijection between solutions and allowed initial vectors. Selecting a clock branch therefore still leaves the initial vector to be specified. The mode version of this observation needs only uniqueness of the real Cauchy problem.
+
+\subsection{Four real mode equations}
+Write $U=-s$ for the Schrödinger potential of a rescaled mode, and $k=|\vec k|>0$. We use \cite[Sec.~II, Eqs.~(1), (8), (9), (11), (12)]{guillen}, restoring $G$ as in \cite[Eqs.~(12)--(13)]{hand}. Thus
+\begin{equation}\label{eq:osc}
+ u''+(k^2-U)u=0,\qquad u\bar u'-u'\bar u=i .
+\end{equation}
+The first subscript denotes dressed or hybrid and the second tensor or scalar. With $C=6\kappa V(1-V/\rho)$ the potentials read
+\begin{equation}\label{eq:sectors}
+\begin{aligned}
+ U_{\dt}&=a''/a=b''+h^2,\qquad U_{\htn}=\tfrac{\kappa}{6}a^2(\rho-3P),\\
+ U_{\ds}&=U_{\dt}-a^2\left(V_{\phi\phi}+C-
+ \sigma_a\sqrt{12\kappa/\rho}\,|\dot\phi| V_\phi\right),\\
+ U_{\hs}&=U_{\htn}-a^2\left(V_{\phi\phi}+C+
+ 6H\dot\phi\,V_\phi/\rho\right).
+\end{aligned}
+\end{equation}
+Here $\sigma_a$ denotes the sign of the product of the scalar conformal velocity and the canonical momentum of $a$ in the dressed prescription. Fix the sign prescription throughout a comparison. On a deformation interval the sign is constant. We require the resulting masses to be smooth, as happens for the examples below with $V=0$ near the bounce and fixed signs on each open branch.
+
+For each real oscillator let $p=q'$ and $S(\eta,\eta_0)$ be the fundamental matrix. Its determinant is one by Wronskian conservation. The covariance of a centred mode with column $z=(u,u')^{\mathsf T}$ is $\Gamma=\operatorname{Re}(zz^*)$. In units with $[q,p]=i$,
+\begin{equation}\label{eq:transport}
+ \Gamma(\eta)=S\Gamma(\eta_0)S^{\mathsf T},\qquad
+ \Gamma>0,\qquad \det\Gamma\geq\tfrac14 .
+\end{equation}
+For a pure quasifree mode equality holds. Conversely, given position variance $Q>0$ and cross covariance $B$, the choice $u=\sqrt Q$, $u'=(B-i/2)/\sqrt Q$ realises the covariance of determinant $1/4$. A vacuum here means the centred pure quasifree state associated to a compatible choice of positive-frequency solutions.
+
+\section{Observable alternatives on a single history}\label{sec:alternatives}
+Mark a common physical event $\eta_*$, for example a specified density crossing on the expanding branch. For curvature readout require $0<|z_*|<\infty$ with $z_*=a_*\dot\phi_*/H_*$. In the normalisation of \cite[Eq.~(16)]{guillen}, with $G=1$ in the tensor prefactor, the equal-time powers are
+\begin{equation}\label{eq:powers}
+ \cP_s=\frac{k^3}{2\pi^2}\frac{|u_s(\eta_*)|^2}{z_*^2},\qquad
+ \cP_t=\frac{32 k^3}{\pi}\frac{|u_t(\eta_*)|^2}{a_*^2}.
+\end{equation}
+The tensor expression includes two equally prepared polarisations. One uses a late slice in the frozen regime for the usual primordial interpretation. The identities below require no freezing approximation.
+
+\begin{theorem}[Exact band alternatives]\label{th:band}
+Fix either prescription and a spatially invariant Hadamard reference given by independent pure quasifree modes, smooth in $k$ on the nonzero bands considered. Take $0<k_0<k_1<\infty$ and any smooth nonnegative $r$ supported strictly inside this band. On $\T^3$ take a band containing an affected Fourier shell. In either sector independently there are pure states of the same regularity and spatial symmetries with
+\begin{equation}\label{eq:ratio}
+ \cP^\pm=e^{\pm2r}\cP^0,\qquad
+ \frac{\cP^+}{\cP^-}=e^{4r},\qquad
+ \cP^+-\cP^-=2\sinh(2r)\cP^0\geq4r\cP^0 .
+\end{equation}
+The modes off the band agree. On the torus the states lie in the same Fock representation. On every compact time interval a finite collection of strict quadratic smallness tests with uniform slack, as specified below, persists for sufficiently small $\|r\|_\infty$.
+\end{theorem}
+\begin{proof}
+Suppress the sector and frequency labels. The Wronskian excludes $u_*=0$. Set
+\[
+ Z=u_*/\bar u_*,\qquad u^\pm=(\cosh r)u\ \pm Z(\sinh r)\bar u .
+\]
+There is no phase branch to choose. The equation is real and the coefficients are constant in time. The Wronskian is multiplied by $\cosh^2r-|Z|^2\sinh^2r=1$. These are therefore normalised global solutions on the same time domain. At the marker they equal $e^{\pm r}u_*$. Substitution in \eqref{eq:powers} proves \eqref{eq:ratio}, including strict positivity of the reference power. Radial coefficients, the opposite-wavevector pairing and equal transformations for the two tensor polarisations preserve the spatial symmetries. The construction acts entirely on gauge invariants.
+
+On the torus only finitely many oscillators change. Their ordinary unitary squeezes preserve the representation, including implementability of evolution when available. The occupation probabilities of an affected squeezed vacuum have an exponential tail, so all finite number moments exist. For a quadratic generator defined on the reference by a square-summable pair-creation part and finite mode coefficients, split off those finitely many factors. The unaffected part acts as before and the remaining polynomial acts on vectors with finite moments. This argument concerns that reduced generator alone. On $\R^3$ the two-point difference is a Fourier integral over a compact annulus. All spacetime derivatives can be taken inside it because the modes and their derivatives are bounded there on compact time intervals. The difference is smooth, as is the finite Fourier sum on the torus. Hence the Hadamard singularity is unchanged. We make no global implementability assertion for homogeneous squeezes on $\R^3$.
+
+For the smallness statement put $R=\|r\|_\infty$. At every time,
+\[
+ \|z_\pm-z\|\leq(e^R-1)\|z\|,\qquad
+ \|z_\pm z_\pm^*-zz^*\|_1\leq(e^{2R}-1)\|z\|^2 .
+\]
+Indeed $\|z_\pm\|\leq e^R\|z\|$ and the dyad difference is a sum of two rank-one terms, each with trace norm the product of its vector norms. A quadratic test with matrix $M_j$ bounded on the band and time interval $J$ thus changes by at most
+\begin{equation}\label{eq:cost}
+ (e^{2R}-1)\sup_{\eta\in J}
+  \sum_j\int_{k_0}^{k_1}\|M_j(k,\eta)\|\,\|z_{j,k}(\eta)\|^2
+                \frac{k^2\dd k}{2\pi^2}.
+\end{equation}
+Include multiplicities in the sum and use the corresponding discrete measure on the torus. The supremum is finite by continuous dependence for the linear equation. State-independent subtractions cancel. Positive continuous denominators on $J$, such as a nonvanishing background density, may be absorbed into $M_j$. Choose $R>0$ so each bound is smaller than its margin.
+\end{proof}
+
+Feasibility of a given strict backreaction test is a premise. A saturated equality requires a separate analysis. A reference without those extra tests is easy to obtain. Smoothly continue $U$ into an auxiliary past where it vanishes, keeping it unchanged on a neighbourhood of a chosen Cauchy slice. Start with the massless flat vacuum there and transport the data back to the physical problem. On the torus omit the homogeneous mode, or assign it separate regular data. Its smooth contribution does not affect the singularity. In three noncompact dimensions the measure $k^2\dd k$ makes the flat $1/k$ covariance locally integrable at zero, and finite-time propagation is bounded there. Purity and spatial invariance are preserved. The Hadamard condition propagates from a neighbourhood of a Cauchy surface by the time-slice and propagation argument in \cite[Prop.~7.6(3) and its proof]{gow}. The ordinary differential equation gives smooth dependence on $k>0$.
+
+Taking $r=\epsilon$ on a smaller band gives a continuum of power ratios there. With a fixed nonnegative transfer weight $W_\ell$, the difference in $\int W_\ell\cP\dd\log k$ is strictly positive whenever $W_\ell$ is positive on a subset of positive measure where $r>0$. This applies to the usual diagonal angular auto-spectrum with fixed transfer functions. No universal conversion from comoving frequency to an observed multipole is implied.
+
+\subsection{What the bounce preserves}
+For two pure mode covariances define
+\[
+ d(\Gamma_1,\Gamma_2)
+   =\arcosh\!\left(\tfrac12\tr(\Gamma_1^{-1}\Gamma_2)\right).
+\]
+The product is similar to $\Gamma_1^{-1/2}\Gamma_2\Gamma_1^{-1/2}$, a positive matrix of determinant one. Its eigenvalues are $\lambda,\lambda^{-1}$. Hence $d\geq0$, with equality exactly for identical covariances. Under \eqref{eq:transport} the product is conjugated by $S^{-\mathsf T}$, so $d$ is constant. In a phase convention with $u_*$ real the two columns above have their real and imaginary parts multiplied by reciprocal factors $e^{\pm r}$ and $e^{\mp r}$. The two relative eigenvalues are $e^{4r},e^{-4r}$, giving $d=4r$ for the pair. Absolute amplitudes may decay while this separation persists. Cauchy evaluation identifies the same solution space at every regular time. The readout event labels an observable and need not be an instant of preparation.
+
+Even an actual time-reflection symmetry of the chosen equation leaves freedom. At its fixed slice a reflection-invariant pure reference has covariance $\operatorname{diag}(Q,1/(4Q))$, since momentum changes sign. Replace $Q$ by $e^{\pm2r}Q$. For a transfer with first row $(A,B)$ the later variances satisfy
+\[
+ X_\pm=A^2 Qe^{\pm2r}+\frac{B^2}{4Q}e^{\mp2r},
+ \qquad \tfrac12(X_++X_-)=\cosh(2r)X_0 .
+\]
+Thus at each affected frequency some sign has strictly greater power than the reference. Continuity gives a fixed sign on a nonempty open subband in the continuum. This argument assumes a reflection-invariant reference and does not require the phase-aligned alternatives themselves to be reflection invariant.
+
+\section{Matching two exteriors with a scalar clock}\label{sec:matching}
+We now allow the background to vary. On a smooth bouncing solution with $\dot\phi>0$, choose a bounded open conformal interval $I=(0,L)$ on the expanding branch, translating the conformal origin. On its closure suppose
+\[
+ H>0,\qquad 0<x<1,\qquad D\ne0,\qquad w>0,\qquad V>0 .
+\]
+A comparison will have the same $a,\phi$ on both exteriors, in the same conformal \emph{and} proper times, with the same $V$ as a function on the field values attained there. We fix the normalisation of $a$ and synchronise clocks in the past. The potential in the intervening field interval may vary. Monotonicity prevents the scalar from revisiting it.
+
+\subsection{A nonempty class with inflation}\label{sec:class}
+Choose a smooth function $0<\gamma(x)\leq2$ on $[0,1]$, equal to $2$ near $1$, to $4/3$ near $0$, and to $1/100$ on $[1/100,1/10]$. Smooth monotone transitions on the intervening gaps suffice. Impose $w=\gamma(x)\rho$. To construct a regular bounce without choosing a square root at its turning point put
+\begin{equation}\label{eq:angle}
+ x=\cos^2\theta,\quad H=\sqrt{\kappa\rc/3}\sin\theta\cos\theta,\quad
+ \dot\theta=\tfrac32\sqrt{\kappa\rc/3}\,\gamma(\cos^2\theta)\cos^2\theta .
+\end{equation}
+Take $\theta(0)=0$ in proper time, $a(0)=1$ and $\dot\phi=\sqrt{\gamma\rho}$. The solution covers $-\pi/2<\theta<\pi/2$ as $t$ ranges over $\R$, since $\mathrm dt/\mathrm d\theta$ has divergent integrals at the endpoints. Differentiation gives $\dot\rho=-3Hw$ and the two geometric equations in \eqref{eq:background}. Define $V(\phi(t))=(1-\gamma/2)\rho$. Energy conservation divided by $\dot\phi$ gives the scalar equation. The field is strictly increasing and covers $\R$ since $\mathrm d\phi/\mathrm d\theta$ grows as $1/\cos\theta$ at the ends. The potential is smooth and vanishes in a neighbourhood of the bounce.
+
+On the plateau $\dot H/H^2=-3\gamma D/[2(1-x)]>-1$ and the expansion accumulates
+\[
+ N=\int_{1/100}^{1/10}\frac{\dd x}{3x\gamma(x)}
+   =\frac{100}{3}\log 10>60 .
+\]
+These are accelerated e-folds on the expanding side. At the ends $\rho\propto a^{-4}$, $a$ grows as $|t|^{1/2}$ and conformal time is unbounded. This is a scalar-field construction with radiation-like tails. It requires no additional fluid. We may place $I$ after the plateau, leaving the displayed expansion unchanged.
+
+\subsection{Exact reconstruction and the two matching functionals}
+Change $b$ by a real $g\in C_c^\infty(I)$ small in $C^2$. In the next formulae $b$ denotes either the old or the changed function. On the chosen branch put
+\begin{equation}\label{eq:reconstruction}
+\begin{aligned}
+ H&=e^{-b}b',\qquad D=\pm\sqrt{1-12H^2/(\kappa\rc)},\qquad
+ \rho=\tfrac{\rc}{2}(1-D),\\
+ w&=\frac{2e^{-2b}(b'^2-b'')}{\kappa D},\qquad
+ \phi'=F(b,b',b'')=\sqrt{\frac{2(b'^2-b'')}{\kappa D}},\qquad
+ V=\rho-\tfrac12w .
+\end{aligned}
+\end{equation}
+All strict inequalities persist by compactness. These definitions enforce Friedmann and Raychaudhuri. Differentiating Friedmann and cancelling $D\ne0$ gives $\dot\rho=-3Hw$ and hence Klein--Gordon. Outside $I$ continue with the original $a,\rho,w$ and integrate the positive scalar speed. The potential is a smooth function of the resulting field. Before matching, the future field can differ by a constant translation, with a corresponding translation of the potential there.
+
+To remove this translation and the possible proper-time offset impose exactly
+\begin{equation}\label{eq:matching}
+ J[b]=\int_I F(b,b',b'')\dd\eta,\qquad
+ T[b]=\int_I e^b\dd\eta,\qquad
+ (J,T)[b+g]=(J,T)[b].
+\end{equation}
+Then $\phi$ and $t$ agree in the future as well as in the past. Since $g$ vanishes near both endpoints, so do all changes in the local data there. Inverting the monotone field gives identical exterior potential functions, including derivatives. All four exterior mode equations agree.
+
+\begin{lemma}[Accessible tangents]\label{lem:ift}
+There are base histories of the preceding class where the two derivatives in \eqref{eq:matching} are independent. At any such base every test function in their common kernel is tangent to a smooth curve of exactly matched histories.
+\end{lemma}
+\begin{proof}
+The two densities after integration by parts are
+\[
+ E=F_b-(F_{b'})'+(F_{b''})'',\qquad e^b .
+\]
+Writing $q=F^2$ gives $q_{b''}=-2/(\kappa D)$ and
+$F_{b''b''}=-q_{b''}^2/(4q^{3/2})<0$. This is the coefficient of $b^{(4)}$ in $E$. The remaining terms use derivatives through order three. If $E/e^b$ is constant, choose two distinct interior points. Near the first add a small multiple of $(\eta-\eta_1)^4$ times a cutoff equal to one there and supported away from the second. This changes the ratio at the first point and leaves it fixed at the second. Reconstruct this new base before imposing matching, allowing the translations just described. A bump after the plateau preserves the bounce, accelerated expansion and radiation tails, although the two branches may now have different $w/\rho$ at equal $x$. The two densities are now independent as distributions by the fundamental lemma of the calculus of variations.
+
+Choose real test functions $g_1,g_2$ dual to the two derivatives, and take a common-kernel tangent $g$. The defect in \eqref{eq:matching} for
+\[
+ b_\epsilon=b+\epsilon g+s_1g_1+s_2g_2
+\]
+is a smooth function of three real parameters. At zero its derivative in $s$ is the identity and in $\epsilon$ it is zero. The implicit function theorem supplies exact zeros with $s(0)=s'(0)=0$. All supports are compactly contained in $I$.
+\end{proof}
+
+The same argument works for any finite list of smooth integral constraints with independent first variations at the base, provided the list retains the matching in \eqref{eq:matching}. Write their real densities as $E_1,\ldots,E_d$ and the common kernel as $\mathcal K$. We use smooth densities up to the endpoints. An arbitrary singular level set need not have this tangent property.
+
+\section{The obstruction in each sector}\label{sec:obstruction}
+Fix one of \eqref{eq:sectors}. For each history let $S_k$ be its transfer from $0$ to $L$. Two-sided exterior locality means that, whenever the exterior data specified in Section~\ref{sec:matching} agree, the selected two-point data agree separately in the past and in the future under the common coordinates. For a real oscillator with incoming covariance $X$ this entails
+\begin{equation}\label{eq:fixed}
+ S_{k,\epsilon}X S_{k,\epsilon}^{\mathsf T}
+   =S_{k,0}X S_{k,0}^{\mathsf T}
+\end{equation}
+for every matched comparison. Indeed the incoming covariance is the same by the past requirement and the outgoing one by the future requirement. Equality on exterior open regions gives equality at their endpoints by propagation. We allow arbitrary dependence of the rule on the history subject to these equalities.
+
+\begin{theorem}[Exterior obstruction]\label{th:exterior}
+At a base with independent matching derivatives as in Lemma~\ref{lem:ift}, for each of the four sectors there is $k_c$ such that for every $k>k_c$ and every positive definite incoming covariance there is an exactly matched variation for which the derivative of the outgoing covariance is nonzero. The variation can depend on $k$ and on the covariance. The conclusion persists with the additional regular finite constraints specified above.
+
+Consequently no two-sided exterior-local rule on a class containing the base and all the indicated small variations can assign regular mode covariances on $\T^3$, or homogeneous Cauchy two-point distributions of positive type satisfying the canonical commutator on $\R^3$. This applies to each sector separately.
+\end{theorem}
+
+\subsection{What can the background variation change?}
+Let $\delta U=\cL g=\sum_{j=0}^m c_j g^{(j)}$ along the matched curves. The coefficients are smooth, real and independent of $k$. The orders and highest coefficients are
+\begin{equation}\label{eq:symbol}
+\begin{array}{c|cccc}
+ &\text{dressed tensor}&\text{hybrid tensor}&\text{dressed scalar}&\text{hybrid scalar}\\ \hline
+ m&2&2&4&4\\[2pt]
+ c_m&1&1/D&-1/(\kappa D\phi'^2)&-1/(\kappa D\phi'^2).
+\end{array}
+\end{equation}
+Indeed $\delta U_{\dt}=g''+2hg'$. In the hybrid case
+\[
+ U_{\htn}=\frac{2\kappa}{3}e^{2b}\rho-\frac{h^2-b''}{D},
+\]
+and $\rho,D$ use only $b,b'$. For the scalars, along the reconstructed orbit,
+\[
+ V_{b''}=\frac{e^{-2b}}{\kappa D},\qquad
+ V_\phi=\frac{V'}{\phi'},\qquad
+ V_{\phi\phi}=\frac{V''}{\phi'^2}-\frac{V'\phi''}{\phi'^3}.
+\]
+Here $V_{b''}$ differentiates the local expression in \eqref{eq:reconstruction}. Only $V''$ contains $b^{(4)}$, with coefficient $V_{b''}$. The term with $\phi''$ and all remaining terms involve at most third derivatives. Multiplication by $-a^2$ proves the table. This calculation includes the change of the potential as a function of the field. In particular the allowed perturbations of $U$ have not been assumed arbitrary.
+
+\subsection{An infinitesimal test of covariance agreement}
+Fix $k$ and $X>0$. Divide $X$ by $2\sqrt{\det X}$ to obtain a pure covariance. Equation~\eqref{eq:fixed} is unchanged by this operation. Choose a normalised base solution $v$ producing this pure covariance at $0$, and solve on the perturbed history with the same initial column. If the derivative in \eqref{eq:fixed} vanishes, the variation of the outgoing column is proportional over $\C$ to $(v,v')^{\mathsf T}$ at $L$. To see this, write the column as $(b_1-i b_2)/\sqrt2$ with real vectors and put $B=(b_1,b_2)$. The Wronskian gives $\det B=1$ and the covariance is $BB^{\mathsf T}/2$. Its vanishing variation says that $B^{-1}\delta B$ is skew symmetric. In dimension two such a matrix multiplies the vector $(1,-i)^{\mathsf T}$ by a purely imaginary scalar.
+
+Let $y$ be the variation of $v$. The fundamental matrix depends differentiably on the parameter. For example its iterated integral series on $[0,L]$ has terms bounded by $(CL)^n/n!$ and differentiated terms by $n(CL)^n/n!$ after increasing $C$ to bound the matrix and its parameter derivative at fixed $k$. Thus
+\[
+ y''=(U-k^2)y+(\cL g)v,\qquad y(0)=y'(0)=0,\qquad
+ (vy'-v'y)'=(\cL g)v^2 .
+\]
+The outgoing proportionality forces
+\begin{equation}\label{eq:response}
+ \int_I(\cL g)v^2\dd\eta=0 .
+\end{equation}
+This also follows if exact equality holds on a sequence of nonzero parameters tending to zero. No derivative of the state assignment appears.
+
+If the outgoing derivative vanishes for all $g\in\mathcal K$, integrate by parts with compact support. We obtain
+\begin{equation}\label{eq:adjoint}
+ \cL^*(v^2)=\sum_{j=0}^m(-1)^j(c_jv^2)^{(j)}
+ \ \in\ \mathcal E=\operatorname{span}_{\C}\{E_1,\ldots,E_d\}\subset L^2(I).
+\end{equation}
+Indeed the complex-valued real-linear functional in \eqref{eq:response} factors through the map $g\mapsto(\int E_i g)_i$ if it vanishes on its kernel. Extend the factor from the image to $\R^d$ and use the fundamental lemma on the real and imaginary parts. The space $\mathcal E$ is fixed as $k$ varies.
+
+\subsection{Two travelling waves}
+The central estimate must be uniform even when $X$ is very squeezed. At $\eta=0$ express the free data of $v$ as
+\[
+ v(0)=A+B,\qquad v'(0)=-ik(A-B),\qquad
+ 2k(|A|^2-|B|^2)=1 .
+\]
+Consequently $A\ne0$, $\beta=B/A$ has $|\beta|<1$, and we may use $f=v/A$ in \eqref{eq:adjoint}. Its free solution is $f_0=e^{-ik\eta}+\beta e^{ik\eta}$. Put $M=\sup_I|U|$. Variation of constants gives
+\[
+ f(\eta)=f_0(\eta)+\int_0^\eta\frac{\sin k(\eta-s)}k U(s)f(s)\dd s .
+\]
+For $k\geq2ML$ the supremum of $|f|$ is at most $4$. Both $\|f-f_0\|_\infty$ and $k^{-1}\|f'-f_0'\|_\infty$ are at most $4ML/k$. Differentiation of $f''=(U-k^2)f$ now gives, for $0\leq j\leq m$,
+\[
+ f^{(j)}=(-ik)^j e^{-ik\eta}+\beta(ik)^j e^{ik\eta}
+                  +O(k^{j-1}).
+\]
+Indeed at step $j+2$ the old error is multiplied by $-k^2$, while $(Uf)^{(j)}=O(k^j)$. All constants are independent of $\beta$. In $f_0^2$ the mixed term $2\beta$ is constant and disappears under the top derivative. Terms differentiating $c_m$ or using lower orders cost at most $O(k^{m-1})$. Since $m=2$ or $4$,
+\begin{equation}\label{eq:two}
+ d_k:=\frac{\cL^*(f^2)}{(-2ik)^m}
+   =c_m(\eta)\bigl(e^{-2ik\eta}+\beta^2 e^{2ik\eta}\bigr)+O(k^{-1})
+\end{equation}
+uniformly on $I$.
+
+Suppose the first assertion of Theorem~\ref{th:exterior} failed. Along an unbounded sequence $k\to\infty$ we could choose covariances for which $d_k\in\mathcal E$. For every $L^2$ test the product with $c_m$ is integrable, so Riemann--Lebesgue gives $d_k\rightharpoonup0$, even for varying $\beta$. Applying the same lemma to the cross term with frequency $4k$ gives
+\[
+ \|d_k\|_2^2=(1+|\beta|^4)\|c_m\|_2^2+o(1).
+\]
+The lower limit is positive by \eqref{eq:symbol}. In the fixed finite-dimensional space $\mathcal E$ weak convergence forces norm convergence. This contradiction proves the first assertion. Lemma~\ref{lem:ift} turns the detected tangent into exact comparisons with unequal outgoing covariance for all sufficiently small nonzero parameters. The torus conclusion follows by taking a single real oscillator at a sufficiently large allowed frequency. Even in the presence of mode correlations its marginal evolves by the same block.
+
+\subsection{The continuum, including singular spectra}\label{sec:measure}
+We give the measure argument because equality at almost every momentum for each comparison alone would leave an uncountable family of exceptional sets. Work with the two real Cauchy variables of a scalar or a fixed tensor component in a consistent polarisation frame. Tensor transfer acts identically on both polarisations, so one may equivalently take the normalised polarisation trace. Use spectral Lebesgue measure $\dd\lambda=\dd^3\vec k/(2\pi)^3$.
+
+A translation-invariant two-point distribution of positive type at a Cauchy surface has a positive Hermitian matrix measure as its Fourier transform. This follows from the Bochner--Schwartz theorem applied to each constant complex linear combination and then polarisation. We require well-defined distributional Cauchy data, as is the case for Hadamard states. Average the measure with its image under $\vec k\mapsto-\vec k$. This preserves positivity and all comparison equalities since transfer depends only on $k$. The commutator fixes the antisymmetric part, so the averaged measure has the form
+\[
+ \dd G+\tfrac{i}{2}
+ \begin{pmatrix}0&1\\-1&0\end{pmatrix}\dd\lambda ,
+ \qquad
+ \dd G=X(\vec k)\dd\lambda+\dd G_{\rm sing}
+\]
+with $G$ real symmetric. Positivity of the absolutely continuous part follows by testing a countable dense set of constant vectors. Thus $X$ is finite and positive definite with $\det X\geq1/4$ almost everywhere. The singular part can be arbitrary subject to positivity and symmetry.
+
+On each compact annulus the smooth transfers multiply this matrix measure on the left and right. They preserve the separation of absolutely continuous and singular parts, and their symplecticity preserves the commutator. Consequently every fixed comparison gives \eqref{eq:fixed} for almost every $\vec k$ with this same incoming $X(\vec k)$.
+
+For each exact comparison consider the set of $(k,X)$, $k>k_c$ and $X$ real positive definite, for which \eqref{eq:fixed} fails. This is open by continuous dependence of the transfers on $k$. The first part of the theorem says that these sets cover the entire indicated parameter space. This space is second countable, so a countable subcover suffices. Intersect the full-measure sets for these comparisons on any nonempty annulus above $k_c$. At every point left in the intersection, $(|\vec k|,X(\vec k))$ belongs to none of the covering sets, a contradiction. This proves Theorem~\ref{th:exterior}. \hfill$\square$
+
+The argument uses only Cauchy positivity, the commutator and transfer. No hypothesis on Gaussian higher moments, purity or pointwise ultraviolet behaviour entered it. It uses the availability of arbitrarily large comoving frequencies. A theory with a prescribed hard cutoff would require a separate argument.
+
+\section{Three tests of vacuum selection}\label{sec:tests}
+\subsection{Representation, diagonalisation and an instantaneous energy}
+Unitary dynamics and spatial invariance can determine a Fock equivalence class. See \cite[Sec.~3]{torus} for the three-torus and \cite{closed} for a closed hybrid model. The finite-shell alternatives of Theorem~\ref{th:band} are different vacuum vectors in that class.
+
+On a fixed trajectory, diagonal evolution coordinates are easy to construct. For any normalised solution $v$, the coordinate $a_v=i(\bar v p-\bar v' q)$ has $\{a_v,\bar a_v\}=-i$ and total derivative zero by \eqref{eq:osc}. Then $b_v=\exp(-i\int^\eta\Omega)\,a_v$ for any smooth $\Omega>0$ evolves with generator $\Omega\bar b_v b_v$. Both alternatives admit this construction with the same $\Omega$. This time-dependent change of coordinates says nothing about minimising a fixed energy observable. The canonical completion on the whole background phase space and the additional asymptotic conditions studied in \cite[Secs.~III--IV]{diag} impose further requirements.
+
+For a dressed tensor polarisation let $u/a$ be the physical field. Up to a common positive factor its bare derivative energy at one instant is
+\[
+ F_k=|u'-hu|^2+k^2|u|^2,\qquad F_k-k=|u'-(h-ik)u|^2 .
+\]
+The second identity uses the Wronskian. For a centred covariance with entries $Q,B,P_q$ (position, cross term and momentum) the corresponding identity is
+\[
+ F_k-k=P_q-2hB+(h^2+k^2)Q-k
+ =\frac{\det\Gamma-1/4+(B-hQ)^2+(kQ-1/2)^2}{Q}.
+\]
+Means add $(\langle p\rangle-h\langle q\rangle)^2+k^2\langle q\rangle^2$. Thus even for general marginals the minimum forces zero means and $\det\Gamma=1/4$. Its normalised column has $u'=(h-ik)u$, $|u|^2=1/(2k)$ and is unique up to phase.
+
+\begin{proposition}\label{prop:instant}
+On a smooth single-bounce history with $H$ zero only at the bounce and $w_B>0$, no time slice on the torus admits a Hadamard state attaining this minimum mode by mode.
+\end{proposition}
+\begin{proof}
+For $U=a''/a$, a Hadamard reference at the slice has
+\begin{equation}\label{eq:wkb}
+ |u|^2=\frac1{2k}+\frac{U}{4k^3}+O(k^{-5}),
+ \qquad \operatorname{Re}(u'\bar u)=\frac{U'}{8k^3}+O(k^{-5}).
+\end{equation}
+Here is a direct check. Use the auxiliary flat past from Section~\ref{sec:alternatives} and on the finite interval up to the slice put
+\[
+ W=k-\frac{U}{2k}+\frac{U''-U^2}{8k^3},\qquad
+ f=(2W)^{-1/2}\exp(-i\!\int^\eta W).
+\]
+For large $k$, $W>0$. Substitution gives
+$f''+(k^2-U)f=[k^2-U-W^2-W''/(2W)+3(W'/W)^2/4]f=O(k^{-9/2})$.
+The data agree with the exact solution in the flat past after a phase choice. The sine-kernel bound used above, now with this source, gives $u-f=O(k^{-11/2})$ and $u'-f'=O(k^{-9/2})$. Expanding $1/(2W)$ and $-W'/(4W^2)$ yields \eqref{eq:wkb}. Any other Hadamard two-point function differs smoothly. Indeed the difference is symmetric by the commutator, while its wavefront set is contained in the positive-frequency relation, disjoint from the transposed relation. Its Cauchy Fourier coefficients on the compact torus therefore decay faster than any power.
+
+The minimum has cross covariance $h/(2k)$, forcing $h=0$ by \eqref{eq:wkb}. Its position variance also forces $U=0$. But at the only possible slice $U_B=a_B^2\dot H_B=a_B^2\kappa w_B/2>0$.
+\end{proof}
+
+The rescaled oscillator Hamiltonian has frequency squared $k^2-U$. At the bounce it has no ground for continuum modes with $k^2<U_B$. The proposition deals with the positive derivative energy. A condition on the adiabatically renormalised stress, such as \cite{inst}, is a different prescription.
+
+\subsection{An asymptotic local vacuum}
+Consider an end with $a\to\infty$, $H\to0$, unbounded conformal time and $U\in L^1(\dd\eta)$. Assume $U$ and its derivatives are bounded and that the proper-time derivatives of $H$ are bounded. These hold on the power-law tails used here. Take the field $u/a$ on $\R^3$ and compare two states differing by a smooth squeeze in a compact positive band.
+
+In the variables $(u,u'/k)$ free propagation is a rotation. The perturbing matrix has norm $|U|/k$. Gronwall therefore bounds the Euclidean norm of this pair by its initial norm times $\exp(\|U\|_1/k_0)$ on the entire end. Higher conformal derivatives are bounded by the equation. On a fixed physical chart
+\[
+ T=t-t_0,\qquad \mathbf X=a(t_0)\mathbf x,\qquad a_0=a(t_0),
+\]
+the ratio $a(t_0+T)/a_0$ tends to one uniformly on compact sets since $H\to0$. The two-point difference contains $1/(a(t)a(t'))$, spatial derivatives give factors $k/a_0$ and proper-time differentiation uses $a^{-1}\partial_\eta$. The product rule and the assumed bounds give $O(a_0^{-2})$ for the difference and each fixed order of its physical-coordinate derivatives on compact sets. Hence any local Minkowski two-point limit of a reference is shared by the alternatives. For centred quasifree states the same holds for the corresponding smeared Weyl expectation values.
+
+For a dressed tensor the kinetic-plus-gradient difference is $O(a^{-4})$ on these radiation or dust tails, because $h$ is bounded and the integrand is proportional to $a^{-4} F_k$. More precisely the bound has the factor $e^{2R}-1$ from \eqref{eq:cost}. On a history with two radiation ends the ratio to the background density is uniformly controlled there and on the compact middle. Any uniform strict margin for this derivative-energy test then survives sufficiently small squeezes over the whole history. On a dust end the ratio of the difference to $\rho$ even tends to zero. This comparison uses the massless scalar-equivalent tensor convention and common local subtractions. It assigns no gravitational stress tensor to the scalar perturbations.
+
+The local limit is realised, for instance, on the expanding radiation tail of Section~\ref{sec:class} for the hybrid tensor. There $U_{\htn}=0$, so choose the exact outgoing modes $e^{-ik\eta}/\sqrt{2k}$ and propagate backwards. These data give a Hadamard state by the same Cauchy argument as before. In the physical chart set $\mathbf K=\vec k/a_0$. The rescaled covariance integrand has amplitude $a_0^2/(2|\mathbf K|a(t)a(t'))$ and temporal phase $-|\mathbf K|a_0(\eta_t-\eta_{t'})$. The phase tends to $-|\mathbf K|(T-T')$. Spatial smearing gives an integrable majorant $C_N(1+|\mathbf K|)^{-N}/|\mathbf K|$ for $N>2$. Dominated convergence gives the flat vacuum. The altered states share that limit despite nonzero occupation in the original comoving band.
+
+\subsection{Can one demand emptiness at both ends?}\label{sec:scatter}
+The stronger requirement of zero occupation in each comoving scattering mode can distinguish states at one end. We show that requiring it at both ends can be inconsistent.
+
+\begin{proposition}[Incompatible incoming and outgoing data]\label{prop:scatter}
+On the unperturbed profiles of Section~\ref{sec:class}, each of the four potentials in \eqref{eq:sectors} has nonzero mixing on some open positive frequency interval on $\R^3$. The intervals may differ. For each sector the sum of the two asymptotic comoving particle energies on a suitable compact band has a strictly positive lower bound, uniform over admissible mode covariances.
+\end{proposition}
+\begin{proof}
+On any constant-$\gamma$ interval put $d=1-\gamma/2$. Then
+\[
+ V=d\rho,\quad V_\phi=-3dH\dot\phi,\quad
+ V_{\phi\phi}=-3d\dot H+\tfrac92d\gamma H^2 .
+\]
+Divide all four potentials by $a^2\kappa\rho$ and denote the quotients by $R_j$. Substitution gives
+\begin{equation}\label{eq:profile}
+\begin{aligned}
+ R_{\htn}&=(4-3\gamma)/6,&
+ R_{\dt}&=\tfrac23(1-x)-\tfrac\gamma2(1-2x),\\
+ R_{\hs}&=R_{\htn}-\tfrac32d\gamma x,&
+ R_{\ds}&=R_{\dt}-d\gamma(6-\tfrac92x+6s),\\
+ &&s&=\sigma_a\operatorname{sgn}(H)\sqrt{1-x}.
+\end{aligned}
+\end{equation}
+In particular on the accelerated plateau both tensor quotients exceed $0.59$. The hybrid scalar correction is at most $0.0015$ and the absolute dressed correction is at most $0.12$. All four potentials are positive there. On the radiation tails $a^2\rho=O(|\eta|^{-2})$ and the quotients are bounded. Thus every potential is real and integrable.
+
+For clarity, the scattering fact needed here is that a real reflectionless $L^1(\R)$ potential for $-\partial_\eta^2+U$ is nonpositive almost everywhere. Indeed Hryniv, Melnyk and Mykytyuk \cite[Eq.~(1.1), Remark~3.5 and Cor.~5.3]{hmm} give the classical formula and the compact-uniform closure result. In the classical case $U=-2(\log \tau)''$ with $\tau$ the determinant of the identity plus a matrix whose entries, after similarity by $\operatorname{diag}(m_i)$, are $m_i m_j e^{-(\kappa_i+\kappa_j)\eta}/(\kappa_i+\kappa_j)$, $\kappa_i,m_i>0$. Its expansion by principal minors is a sum of exponentials with nonnegative coefficients because $(1/(\kappa_i+\kappa_j))$ is a Gram matrix of decaying exponentials on $\R_+$. Thus $(\log\tau)''$ is a variance of exponents. Nonpositivity passes to the indicated closure. Our positive interval rules out reflectionlessness in every sector.
+
+For $k>0$ take the normalised solutions asymptotic to $e^{-ik\eta}/\sqrt{2k}$ at the two ends, with corresponding differentiated asymptotics. The Volterra equation from each end constructs these solutions for $U\in L^1$. On $k\geq k_0>0$ the iterated kernels for the unnormalised solution are bounded in sum by $\exp(\|U\|_1/k_0)$ by ordered integration. Differentiation in $\eta$ uses the bounded cosine kernel. The tails of the integrals tend to zero and dominated convergence gives continuity in $k$ locally away from zero. Write $v_{\rm in}=\alpha v_{\rm out}+\beta\bar v_{\rm out}$. Then $|\alpha|^2-|\beta|^2=1$. In the spatial scattering convention, incidence from the right is obtained by dividing this solution by $\alpha$, giving reflection amplitude $\beta/\alpha$. For a real potential, conjugation and the inverse transfer give simultaneous vanishing of the two reflection amplitudes. Hence there is a compact band $J\subset(0,\infty)$ of positive length with $|\beta|$ bounded below by a positive constant.
+
+In real quadratures adapted to each basis the vacuum covariance is $\mathrm{Id}/2$ and $n=(\tr\Gamma-1)/2$. The relative symplectic transformation has singular values $\ell,\ell^{-1}$ with $\ell\geq1$ and $(\ell+\ell^{-1})/2=|\alpha|$. Indeed independent rotations remove the two phases in the Bogoliubov map, leaving factors $|\alpha|\pm|\beta|$. Rotate the first covariance to these axes and write its diagonal as $q,p$. Since $qp\geq1/4$,
+\[
+ n_{\rm in}+n_{\rm out}
+   =\tfrac12\big[(1+\ell^2)q+(1+\ell^{-2})p\big]-1
+   \ \geq\ |\alpha|-1 .
+\]
+Integration against $k^3\dd k/(2\pi^2)$ on $J$ proves the stated comoving particle-energy bound per degree of freedom. This is an occupation comparison, independent of a choice of vacuum subtraction for a local stress tensor.
+\end{proof}
+
+\paragraph{Delaying the radiation regime.}
+Positive bounds of this kind persist uniformly as the radiation tails recede. In the construction \eqref{eq:angle} first use a profile equal to $1$ near $x=0$, leaving the accelerated plateau and the bounce unchanged. For $2\delta$ inside this constant region replace the profile below $2\delta$ by $\gamma_\delta(x)=G(x/\delta)$, with $G=4/3$ up to $1$, $G=1$ from $2$ onwards, smooth and between these values. Fix both time origins at the bounce for this comparison. The profiles and conformal coordinates agree down to $x=2\delta$ on both branches.
+
+For the limiting dust profile $a\asymp x^{-1/3}$ and $|H|\asymp\sqrt{x}$ near zero. The modified tails satisfy $a\leq C x^{-1/3}$ by integration of $\mathrm d\log a/\mathrm d\log x=-1/(3\gamma_\delta)$. The first two logarithmic derivatives of $\gamma_\delta$ are uniformly bounded. Consequently $V$ and its first two $x\partial_x$ derivatives are $O(x)$ there. The factor in
+\[
+ \partial_\phi=\frac{-3\gamma_\delta H}{\sqrt{\gamma_\delta\rc x}}\,x\partial_x
+\]
+and its first logarithmic derivative are bounded. Thus $V_\phi,V_{\phi\phi}=O(x)$ and all four $|U|\leq C a^2x$, uniformly. Since $|\mathrm d\eta/\mathrm dx|=(3\gamma_\delta x a|H|)^{-1}$, the integral of $|U|$ on either changed tail is at most
+\[
+ C\int_0^{2\delta}x^{-1/3-1/2}\dd x=O(\delta^{1/6}).
+\]
+The limiting tails obey the same bound, giving convergence in $L^1(\dd\eta)$ to the integrable dust-ended potentials, positive on the plateau. Subtracting the two Volterra equations bounds the solution difference at the bounce by $C_J\|U_\delta-U_0\|_1$ on every compact positive $k$-band, by the same ordered-integral bound. The derivative formula gives the same estimate. Wronskians at the bounce therefore give uniform convergence of the mixing coefficients on that band. Choose a closed subinterval of nonzero mixing for each limiting potential. Half its minimum $|\beta|$ works for all sufficiently small $\delta$.
+
+\section{What must be supplied in addition?}\label{sec:conclusion}
+A fourth-order adiabatic prescription specifies how an expansion is used at finite frequency and where to impose the data. Its ultraviolet order alone cannot constrain a compact band. The early non-oscillating prescription minimises the total variation of $|v_k|^2$ over a chosen time interval \cite[Eq.~(16)]{no}. Work on non-oscillating spectra and asymptotic Hamiltonian diagonalisation \cite{diag,noahd} motivates further conditions. Guillén et al.\ adopt the NO-AHD proposal in calculating their spectra \cite[Secs.~II.2 and III.1]{guillen}. These extra tests could distinguish the two signs in \eqref{eq:ratio}.
+
+The quantum homogeneity and isotropy hypothesis of Ashtekar and Gupt \cite{ag} constrains a ball of states using fluctuations during the Planck regime. Subsequent selection uses additional information. Elizaga Navascués, Mena Marugán and Prado \cite{qhi} distinguish the original ball from the union of instantaneous balls. Ordinary spatial invariance and uncertainty alone impose far fewer conditions.
+
+For PC-1786 the prescribed-background linear theory admits different powers at a common event even under the conditions of Theorem~\ref{th:band}. Reversible propagation preserves the relative squeezing. Theorem~\ref{th:exterior} also excludes two-sided exterior locality when the interior potential may vary. With a globally fixed smooth potential, identical incoming data would fix the homogeneous continuation by ODE uniqueness.
+
+The state therefore remains an input that observations can constrain. A further law could use a distinguished boundary or the full history and potential. Whether coupled quantum dynamics with backreaction select a state remains open here.
+
+\paragraph{Verification.}
+Lean checks the covariance and mode identities, reconstruction steps, two-wave estimates and a conditional exterior theorem. The analytic realisation of the transfer and adjoint data, the measure argument, Hadamard theory and inverse scattering remain in the written proof. The accompanying guide lists the hypotheses and checked results.
+
+\begin{thebibliography}{99}
+\small
+\raggedright\setlength{\itemsep}{1.3pt}
+\bibitem{pc} OpenRSI Foundation, \emph{Physical selection of a vacuum for perturbations in bouncing loop quantum cosmology}, Physics Commons,
+\href{https://openrsi.foundation/openrsi-physics/commons/p/PC-001786/}{PC-1786}, version of 30 November 2026.
+
+\bibitem{we} E. Wilson-Ewing, Testing loop quantum cosmology,
+\emph{C. R. Physique} \textbf{18} (2017), 207--225. \arx{1612.04551v2}.
+
+\bibitem{hand} I. Agullo, A. Wang and E. Wilson-Ewing, Loop quantum cosmology: relation between theory and observations, in \emph{Handbook of Quantum Gravity}. \arx{2301.10215v1} (2023).
+
+\bibitem{fv} C. J. Fewster and R. Verch, Dynamical locality and covariance: What makes a physical theory the same in all spacetimes? \emph{Ann. Henri Poincaré} \textbf{13} (2012), 1613--1674. \arx{1106.4785v3}.
+
+\bibitem{diag} B. Elizaga Navascués, G. A. Mena Marugán and T. Thiemann, Hamiltonian diagonalization in hybrid quantum cosmology,
+\emph{Class. Quantum Grav.} \textbf{36} (2019), 185010. \arx{1903.05695v2}.
+
+\bibitem{aan} I. Agullo, A. Ashtekar and W. Nelson, An extension of the quantum theory of cosmological perturbations to the Planck era, \emph{Phys. Rev. D} \textbf{87} (2013), 043507. \arx{1211.1354v2}.
+
+\bibitem{scalar} L. Castelló Gomar, M. Martín-Benito and G. A. Mena Marugán, Gauge-invariant perturbations in hybrid quantum cosmology, \emph{JCAP} \textbf{06} (2015), 045. \arx{1503.03907v2}.
+
+\bibitem{tensor} F. Benítez Martínez and J. Olmedo, Primordial tensor modes of the early Universe, \emph{Phys. Rev. D} \textbf{93} (2016), 124008. \arx{1605.04293v2}.
+
+\bibitem{guillen} A. Guillén, K. Langer, G. A. Mena Marugán, N. Rodenbücher and A. Vicente-Becerril, Parametrization of the primordial power spectrum in loop quantum cosmology. \arx{2605.14657v1} (2026).
+
+\bibitem{gow} C. Gérard, O. Oulghazi and M. Wrochna, Hadamard states for the Klein--Gordon equation on Lorentzian manifolds of bounded geometry, \emph{Commun. Math. Phys.} (2017). \href{https://doi.org/10.1007/s00220-017-2847-4}{doi:10.1007/s00220-017-2847-4}. \arx{1602.00930v3}.
+
+\bibitem{torus} L. Castelló Gomar, J. Cortez, D. Martín-de Blas, G. A. Mena Marugán and J. M. Velhinho, Unitary evolution and uniqueness of the Fock quantization in flat cosmologies with compact spatial sections, \emph{Electron. J. Theor. Phys.} \textbf{11} (2014), 43--64. \arx{1212.5677v2}.
+
+\bibitem{closed} M. Fernández-Méndez, G. A. Mena Marugán and J. Olmedo, A complete hybrid quantization in inhomogeneous cosmology, \emph{AIP Conf. Proc.} \textbf{1458} (2012), 507. \arx{1208.6217v1}.
+
+\bibitem{inst} I. Agullo, W. Nelson and A. Ashtekar, Preferred instantaneous vacuum for linear scalar fields in cosmological space-times, \emph{Phys. Rev. D} \textbf{91} (2015), 064051. \arx{1412.3524v2}.
+
+\bibitem{hmm} R. Hryniv, B. Melnyk and Y. Mykytyuk, Inverse scattering for reflectionless Schrödinger operators with integrable potentials and generalized soliton solutions for the KdV equation. \arx{2006.12782v1} (2020).
+
+\bibitem{no} D. Martín de Blas and J. Olmedo, Primordial power spectra for scalar perturbations in loop quantum cosmology, \emph{JCAP} \textbf{06} (2016), 029. \arx{1601.01716v3}.
+
+\bibitem{noahd} B. Elizaga Navascués, G. A. Mena Marugán and S. Prado, Non-oscillating power spectra in loop quantum cosmology, \emph{Class. Quantum Grav.} \textbf{38} (2021), 035001. \arx{2005.10194v2}.
+
+\bibitem{ag} A. Ashtekar and B. Gupt, Initial conditions for cosmological perturbations, \emph{Class. Quantum Grav.} \textbf{34} (2017), 035004. \arx{1610.09424v1}.
+
+\bibitem{qhi} B. Elizaga Navascués, G. A. Mena Marugán and S. Prado, Non-oscillating vacuum states and the quantum homogeneity and isotropy hypothesis in loop quantum cosmology, \emph{Phys. Rev. D} \textbf{104} (2021), 083541. \arx{2107.11054v3}.
+\end{thebibliography}
+\end{document}
